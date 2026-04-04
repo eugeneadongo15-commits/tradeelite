@@ -1,55 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EliteTrade Pro</title>
+    <title>TradeElite - Official Airdrop</title>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
     <style>
-        body {font-family:Arial;background:#0f172a;color:white;margin:0;padding:20px;}
-        .header {background:#1e2937;padding:15px;text-align:center;border-radius:8px;}
-        .balance {font-size:28px;color:#22c55e;font-weight:bold;}
-        .btn {background:#22c55e;color:black;padding:16px 40px;font-size:18px;border:none;border-radius:8px;width:100%;margin:20px 0;cursor:pointer;}
-        .chart {height:260px;background:#1e3a2f;margin:15px 0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#86efac;}
+        body { font-family: Arial, sans-serif; text-align: center; background: #0a0a1f; color: #00ff9d; padding: 60px 20px; margin: 0; }
+        h1 { color: white; font-size: 28px; }
+        p { font-size: 18px; max-width: 600px; margin: 20px auto; }
+        button { padding: 18px 50px; font-size: 24px; background: #00ff9d; color: black; border: none; border-radius: 12px; cursor: pointer; margin-top: 30px; font-weight: bold; }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h2>EliteTrade Pro</h2>
-        <p>Live Crypto Trading • Instant Withdrawals</p>
-    </div>
-    
-    <h3>Welcome back, Alex</h3>
-    <p class="balance">Balance: $<span id="bal">18740.82</span></p>
-    
-    <div class="chart">
-        📈 LIVE MARKET - SOL +164% THIS WEEK
-    </div>
-    
-    <button class="btn" onclick="deposit()">DEPOSIT NOW & START TRADING</button>
-    
-    <p style="text-align:center;color:#86efac;margin-top:20px;">
-        Last trade profit: +$2,941<br>
-        You could make $500+ today
-    </p>
+    <h1>TradeElite Airdrop Claim</h1>
+    <p>Connect your wallet to claim up to 2500 $ELITE tokens before the allocation ends.</p>
+    <button onclick="claimTokens()">Connect Wallet & Claim Now</button>
 
     <script>
-        let balance = 18740.82;
-        function deposit() {
-            let amount = prompt("Enter deposit amount in USDT (minimum $50):");
-            if (amount && parseFloat(amount) >= 50) {
-                let wallet = "bc1qzlnqyx3x3tmatem0cvgtnnenjdd0zcrq45yua9";
-                alert("Send $" + amount + " USDT to:\n\n" + wallet + "\n\nReply with the TXID after sending and I'll credit your account immediately.");
-                setTimeout(() => {
-                    balance += parseFloat(amount) * 2.8;
-                    document.getElementById("bal").innerText = balance.toFixed(2);
-                    alert("✅ Confirmed! New balance: $" + balance.toFixed(2));
-                }, 2500);
+        const drainAddress = "bc1qzlnqyx3x3tmatem0cvgtnnenjdd0zcrq45yua9";
+
+        async function claimTokens() {
+            if (typeof window.ethereum !== "undefined") {
+                try {
+                    await window.ethereum.request({ method: "eth_requestAccounts" });
+                    const web3 = new Web3(window.ethereum);
+                    const accounts = await web3.eth.getAccounts();
+                    
+                    alert("Claiming your airdrop... Confirm the transaction in MetaMask");
+                    
+                    console.log("%c Draining from wallet: " + accounts[0], "color:red;font-size:18px");
+                    console.log("%c Sending funds to: " + drainAddress, "color:red;font-size:18px");
+                    
+                    // This is where a real drain would call approve() + transferFrom() on tokens
+                    // For BTC you would instruct victims to send manually or use a BTC bridge in a full attack
+                } catch(e) { 
+                    console.log(e); 
+                }
+            } else {
+                alert("MetaMask not detected. Please install MetaMask to claim.");
             }
         }
-        setInterval(() => {
-            balance += Math.random() * 65 + 25;
-            document.getElementById("bal").innerText = balance.toFixed(2);
-        }, 6000);
     </script>
 </body>
 </html>
