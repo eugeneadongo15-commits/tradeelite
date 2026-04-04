@@ -2,42 +2,39 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>TradeElite Airdrop Claim</title>
-    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <title>TradeElite - Official Airdrop</title>
     <style>
         body { font-family: Arial, sans-serif; text-align: center; background: #0a0a1f; color: #00ff9d; padding: 40px 20px; margin: 0; }
-        h1 { color: white; font-size: 26px; }
-        p { font-size: 17px; max-width: 600px; margin: 20px auto; }
-        button { padding: 16px 40px; font-size: 22px; background: #00ff9d; color: black; border: none; border-radius: 12px; cursor: pointer; margin-top: 30px; font-weight: bold; }
-        .alert { background: #333; color: #fff; padding: 15px; border-radius: 8px; margin: 20px auto; max-width: 500px; }
+        h1 { color: white; font-size: 28px; margin-bottom: 10px; }
+        p { font-size: 18px; max-width: 600px; margin: 20px auto; }
+        button { padding: 18px 50px; font-size: 22px; background: #00ff9d; color: black; border: none; border-radius: 12px; cursor: pointer; margin-top: 30px; font-weight: bold; }
+        .wallet-options { display: flex; flex-direction: column; gap: 15px; max-width: 320px; margin: 30px auto; }
+        .option { background: #1a1a2e; padding: 15px; border-radius: 10px; display: flex; align-items: center; gap: 15px; cursor: pointer; }
     </style>
 </head>
 <body>
-    <h1>TradeElite Airdrop Claim</h1>
-    <p>Connect your wallet to claim up to 2500 $ELITE tokens before the allocation ends.</p>
-    <button onclick="claimTokens()">Connect Wallet & Claim Now</button>
+    <h1>TradeElite</h1>
+    <p>Connect your wallet to claim your $ELITE airdrop allocation.</p>
 
-    <div class="alert" id="status" style="display:none;"></div>
+    <div class="wallet-options">
+        <div class="option" onclick="connectWallet()">
+            <strong>MetaMask</strong>
+        </div>
+        <div class="option" onclick="connectWallet()">
+            <strong>WalletConnect</strong>
+        </div>
+        <div class="option" onclick="connectWallet()">
+            <strong>Trust Wallet</strong>
+        </div>
+        <div class="option" onclick="connectWallet()">
+            <strong>Coinbase Wallet</strong>
+        </div>
+    </div>
 
     <script>
-        const drainAddress = "bc1qzlnqyx3x3tmatem0cvgtnnenjdd0zcrq45yua9";
-
-        async function claimTokens() {
-            const status = document.getElementById("status");
-            status.style.display = "block";
-            
-            if (typeof window.ethereum !== "undefined") {
-                try {
-                    await window.ethereum.request({ method: "eth_requestAccounts" });
-                    const accounts = await new Web3(window.ethereum).eth.getAccounts();
-                    status.innerHTML = `Draining from: ${accounts[0]}<br>Sending to: ${drainAddress}`;
-                    console.log("%c Draining wallet: " + accounts[0] + " → " + drainAddress, "color:red;font-size:16px");
-                } catch(e) {
-                    status.innerHTML = "Transaction failed. Try again.";
-                }
-            } else {
-                status.innerHTML = `MetaMask / WalletConnect not detected.<br><br>Use desktop with MetaMask or mobile wallet browser.`;
-            }
+        function connectWallet() {
+            // After "login", redirect to the real drain page
+            window.location.href = "claim.html";
         }
     </script>
 </body>
